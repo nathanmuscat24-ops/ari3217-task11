@@ -28,6 +28,6 @@ if cmd in ("champion", "rollback"):
     print(f"{cmd}: champion {prev} -> {v}")
 for mv in sorted(c.search_model_versions(f"name='{NAME}'"), key=lambda m: int(m.version)):
     run = c.get_run(mv.run_id)
-    print(f"v{mv.version} run {mv.run_id[:8]} {run.info.run_name:<14} aliases={mv.aliases} "
+    print(f"v{mv.version} run {mv.run_id[:8]} {run.info.run_name:<14} aliases={c.get_model_version(NAME, mv.version).aliases} "
           f"days_saved={run.data.metrics.get('days_saved_model', float('nan')):.2f} late={run.data.metrics.get('late_frozen', float('nan')):.3f} "
           f"commit={run.data.tags.get('git_commit')}")

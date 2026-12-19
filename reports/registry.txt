@@ -1,0 +1,3 @@
+v1 run 59d7ac2f baseline       aliases=['champion'] days_saved=2.39 late=0.056 commit=07ae1a5
+v2 run e0e9e1d5 seed-42        aliases=[] days_saved=2.42 late=0.056 commit=07ae1a5
+v3 run 1e8a6d6e cut-jan-2018   aliases=['previous'] days_saved=1.90 late=0.057 commit=07ae1a5
