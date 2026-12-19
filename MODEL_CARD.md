@@ -35,6 +35,15 @@ Customer IDs are keyed-hashed; review text is never stored. State, timestamps an
 Daily PSI on predicted days (alert above 0.5 for a month); weekly partial-label late rate (alert above 8% for two
 weeks); monthly refit; see `docs/decisions/0003-monitoring-and-champion.md`.
 
+## If an alert fires (on-call)
+| Alert | What to check first | Roll back when | Who to notify |
+|---|---|---|---|
+| PSI on predicted days above 0.5 for a month | Which inputs moved (`reports/drift_by_month.csv`: category, seller state, dist_km); missing seller or route history in new orders | The shift comes from a pipeline bug, or the outcome alert is also firing | Project lead, same day |
+| Partial-label late rate above 8% for two weeks | Late rate by route class and customer state; a carrier or region problem, not the model | Late rate above the legacy's 10.6%: move `champion` to `previous`, or switch checkout to the legacy estimate | Project lead and the board owner of the buffer |
+| Service errors or no response (`/metrics`) | Container logs and the last deploy | At once: checkout already falls back to the legacy estimate | Project lead |
+
+Never change the buffer during an incident: that needs the board's sign-off (ADR 0003).
+
 ## Rollback
 `python scripts/registry.py rollback <version>` moves `champion` and tags the version with the time; the old
 champion becomes `previous`. If the service fails, checkout falls back to the legacy estimate.
