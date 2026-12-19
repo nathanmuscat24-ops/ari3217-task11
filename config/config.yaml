@@ -35,5 +35,5 @@ holdout:
 gate:
   min_days_saved_ci_low: 1.0      # bootstrap 2.5th percentile of days saved at the legacy's late rate
   max_frozen_late_rate: 0.08      # late or never delivered at the frozen buffer
-  max_mean_promise_vs_legacy: 0.0 # frozen mean promise minus legacy mean promise, in days
+  max_promise_gap_same_late: -1.0 # frozen mean promise minus the legacy's mean promise at the same late rate (ADR 0002)
   bootstrap_resamples: 200

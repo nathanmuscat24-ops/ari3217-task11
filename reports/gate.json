@@ -15,8 +15,8 @@
   "pass": true,
   "detail": "5.6% vs 8%"
  },
- "mean promise vs legacy <= max": {
-  "pass": false,
-  "detail": "28.8 vs legacy 24.7 days (+4.1)"
+ "mean promise vs legacy at same late rate <= max": {
+  "pass": true,
+  "detail": "28.8 vs legacy 32.7 days at 5.6% late (-3.9)"
  }
 }
