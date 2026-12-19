@@ -1,0 +1,39 @@
+# Task 11 delivery promise, parameters copied from Section 0 of the course notebook
+seed: 3217
+n_jobs: 1
+window_start: "2017-01-01"
+window_end: "2018-07-01"
+train_end: "2017-12-01"     # train: Jan to Nov 2017
+valid_end: "2018-01-01"     # validation (buffer chosen here): Dec 2017
+cut: "2018-02-01"           # model trained and frozen, labels as known on this day
+eta_quantile: 0.5
+max_late_rate: 0.08
+cost_late_brl: 30.0
+value_per_day_brl: 0.50
+psi_alert: 0.25
+
+lgb_params:
+  objective: quantile
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 50
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  verbose: -1
+
+# Frozen holdout (Entry 2, Session 05). Purchases from this date to window_end, final labels.
+# The fingerprint is SHA-256 over (order_id, days to delivery as known at the extract end), as in Section 4.
+holdout:
+  start: "2018-02-01"
+  end: "2018-07-01"
+  orders: 33687
+  sha256: "f53d0ad28ee1e3eaec0a9765f5eb9e8f63370b94ca4ebe4c2622c95b657f693e"
+
+# The CI gate (see docs/decisions/0002-gate-metric.md)
+gate:
+  min_days_saved_ci_low: 1.0      # bootstrap 2.5th percentile of days saved at the legacy's late rate
+  max_frozen_late_rate: 0.08      # late or never delivered at the frozen buffer
+  max_mean_promise_vs_legacy: 0.0 # frozen mean promise minus legacy mean promise, in days
+  bootstrap_resamples: 200

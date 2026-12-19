@@ -1,0 +1,5 @@
+metric,baseline,given model,model 95% interval,note
+"MAE (days), lower is better",5.66,5.62,5.56–5.69,model beats route table by 0.040 (95% -0.002–0.082)
+Days saved at legacy late rate,1.09,2.39,2.33–2.91,route table 95% 1.00–1.18
+Late rate at frozen buffer,10.6% (legacy),5.6%,5.3%–5.8%,
+Mean promise minus legacy (days),0.0 (legacy),+4.1,4.02–4.19,

@@ -1,0 +1,20 @@
+name: ci
+on: [push, workflow_dispatch]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Fetch the Olist data (Kaggle, CC BY-NC-SA 4.0)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: echo "OLIST_DIR=$(python scripts/fetch_data.py | tail -1)" >> "$GITHUB_ENV"
+      - run: make ci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: gate-report, path: reports/gate.json, if-no-files-found: ignore }

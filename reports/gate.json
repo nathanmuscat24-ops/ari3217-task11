@@ -1,0 +1,22 @@
+{
+ "holdout fingerprint unchanged": {
+  "pass": true,
+  "detail": "f53d0ad28ee1e3ea\u2026 vs config f53d0ad28ee1e3ea\u2026"
+ },
+ "holdout size": {
+  "pass": true,
+  "detail": "33,687 orders"
+ },
+ "days saved, bootstrap low >= min": {
+  "pass": true,
+  "detail": "2.39 (95% 2.33\u20132.91) vs 1.0"
+ },
+ "frozen late rate <= max": {
+  "pass": true,
+  "detail": "5.6% vs 8%"
+ },
+ "mean promise vs legacy <= max": {
+  "pass": false,
+  "detail": "28.8 vs legacy 24.7 days (+4.1)"
+ }
+}
