@@ -52,6 +52,7 @@ def build_graph(sellers, categories, state_regions):
         g.add((region, RDF.type, OL.Region))
         g.add((region, SDO.name, Literal(row.region)))
         g.add((state, RDF.type, OL.State))
+        g.add((state, SDO.name, Literal(row.name, lang="pt")))
         g.add((state, SDO.containedInPlace, region))
     for row in categories.itertuples():
         category = OL["category/" + row.category_pt]

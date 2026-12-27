@@ -1,28 +1,29 @@
-state,region
-AC,North
-AP,North
-AM,North
-PA,North
-RO,North
-RR,North
-TO,North
-AL,Northeast
-BA,Northeast
-CE,Northeast
-MA,Northeast
-PB,Northeast
-PE,Northeast
-PI,Northeast
-RN,Northeast
-SE,Northeast
-DF,Center-West
-GO,Center-West
-MT,Center-West
-MS,Center-West
-PR,South
-RS,South
-SC,South
-ES,Southeast
-MG,Southeast
-RJ,Southeast
-SP,Southeast
+state,region,name
+AC,North,Acre
+AP,North,Amapá
+AM,North,Amazonas
+PA,North,Pará
+RO,North,Rondônia
+RR,North,Roraima
+TO,North,Tocantins
+AL,Northeast,Alagoas
+BA,Northeast,Bahia
+CE,Northeast,Ceará
+MA,Northeast,Maranhão
+PB,Northeast,Paraíba
+PE,Northeast,Pernambuco
+PI,Northeast,Piauí
+RN,Northeast,Rio Grande do Norte
+SE,Northeast,Sergipe
+DF,Center-West,Distrito Federal
+GO,Center-West,Goiás
+MT,Center-West,Mato Grosso
+MS,Center-West,Mato Grosso do Sul
+PR,South,Paraná
+RS,South,Rio Grande do Sul
+SC,South,Santa Catarina
+ES,Southeast,Espírito Santo
+MG,Southeast,Minas Gerais
+RJ,Southeast,Rio de Janeiro
+SP,Southeast,São Paulo
+MG,South,Minas Gerais

@@ -27,7 +27,7 @@ def test_real_data_passes(source):
 
 def test_state_listed_twice_is_caught(source):
     sellers, categories, regions = source
-    twice = pd.concat([regions, pd.DataFrame([{"state": "MG", "region": "South"}])])
+    twice = pd.concat([regions, pd.DataFrame([{"state": "MG", "region": "South", "name": "Minas Gerais"}])])
     assert "state needs exactly one region" in violations(sellers, categories, twice)
 
 
