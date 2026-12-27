@@ -1,0 +1,30 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ol: <https://example.org/olist/> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Violations block a release. Warnings report known data gaps.
+
+ol:StateRule a sh:NodeShape ; sh:targetClass ol:State ;
+  sh:property [ sh:path schema:containedInPlace ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ol:Region ;
+                sh:message "state needs exactly one region" ] .
+
+ol:SellerRule a sh:NodeShape ; sh:targetClass ol:Seller ;
+  sh:property [ sh:path schema:location ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ol:ZipPrefix ;
+                sh:message "seller needs exactly one zip prefix" ] ;
+  sh:property [ sh:path ol:declaredState ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ol:State ;
+                sh:message "seller needs exactly one known state" ] ;
+  sh:property [ sh:path ( schema:location schema:containedInPlace ) ; sh:equals ol:declaredState ; sh:severity sh:Warning ;
+                sh:message "seller's state does not match their zip prefix" ] .
+
+ol:ZipRule a sh:NodeShape ; sh:targetClass ol:ZipPrefix ;
+  sh:property [ sh:path schema:containedInPlace ; sh:maxCount 1 ; sh:class ol:State ;
+                sh:message "zip prefix is in more than one state, or an unknown one" ] ;
+  sh:property [ sh:path schema:containedInPlace ; sh:minCount 1 ; sh:severity sh:Warning ;
+                sh:message "zip prefix is not placed in a state" ] .
+
+ol:CategoryRule a sh:NodeShape ; sh:targetClass ol:Category ;
+  sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:uniqueLang true ; sh:languageIn ( "pt" "en" ) ;
+                sh:message "category needs one label per language, in pt or en" ] ;
+  sh:property [ sh:path skos:prefLabel ; sh:minCount 2 ; sh:severity sh:Warning ;
+                sh:message "category has no English name" ] .
