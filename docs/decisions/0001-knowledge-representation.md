@@ -16,9 +16,22 @@ Checkout could ask whether the seller and the customer are in the same region, a
 
 The model uses the lookup table for now. For the current task, the graph adds complexity without giving the model information that the lookup table cannot already provide. The graph stays in the repo as a checked, versioned release.
 
+## Evidence
+
+Averages over five seeds on the frozen holdout (`reports/knowledge_runs.csv`):
+
+| Inputs | MAE (days) | Days saved |
+|---|---|---|
+| Baseline | 5.73 | 2.16 |
+| + states and regions | 5.62 | 2.42 |
+| + coordinates | 5.46 | 2.40 |
+| + route history | 5.60 | 2.48 |
+
+Adding states and regions reduced MAE in all five runs, but only improved days saved in three. This shows that more accurate predictions do not always result in a better delivery promise for the customer. Since the graph and lookup table agreed on every order, I would keep using the simpler lookup table for now.
+
 ## Downside
 
-The region information is stored in two places. If someone updates one without updating the other, the graph and model could use different regions for the same state. I would add a test to make sure both mappings stay consistent.
+The region information is stored in two places. If someone updates one without updating the other, the graph and model could use different regions for the same state. I added a consistency test that catches differences between the two mappings. However, it would not catch a factual mistake if both tables contained the same incorrect region.
 
 ## What the checks catch
 
