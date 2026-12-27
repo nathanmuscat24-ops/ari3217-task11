@@ -1,0 +1,42 @@
+- id: CQ1
+  question: How many sellers ship from each region?
+  query: |
+    SELECT ?region (COUNT(?s) AS ?n) WHERE {
+      ?s a ol:Seller ; schema:location/schema:containedInPlace/schema:containedInPlace ?r .
+      ?r schema:name ?region
+    } GROUP BY ?region
+  expected:
+    - [Center-West, "78"]
+    - [North, "4"]
+    - [Northeast, "56"]
+    - [South, "687"]
+    - [Southeast, "2263"]
+- id: CQ2
+  question: Which categories have no English name?
+  query: |
+    SELECT ?c WHERE {
+      ?c a ol:Category .
+      FILTER NOT EXISTS { ?c skos:prefLabel ?l . FILTER(lang(?l) = "en") }
+    }
+  expected:
+    - [pc_gamer]
+    - [portateis_cozinha_e_preparadores_de_alimentos]
+- id: CQ3
+  question: Checkout asks, are the seller and the customer in the same region?
+  query: |
+    PREFIX s: <https://example.org/olist/seller/>
+    PREFIX st: <https://example.org/olist/state/>
+    SELECT ?seller ?customer ?same WHERE {
+      VALUES (?seller ?customer) {
+        (s:0015a82c2db000af6aaaf3ae2ecb0532 st:RJ)
+        (s:00fc707aaaad2d31347cf883cd2dfe10 st:SC)
+        (s:002100f778ceb8431b7a1020ff7ab48f st:BA)
+      }
+      ?seller ol:declaredState/schema:containedInPlace ?r1 .
+      ?customer schema:containedInPlace ?r2 .
+      BIND(IF(?r1 = ?r2, "yes", "no") AS ?same)
+    }
+  expected:
+    - [0015a82c2db000af6aaaf3ae2ecb0532, RJ, "yes"]
+    - [00fc707aaaad2d31347cf883cd2dfe10, SC, "yes"]
+    - [002100f778ceb8431b7a1020ff7ab48f, BA, "no"]

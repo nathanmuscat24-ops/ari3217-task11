@@ -76,3 +76,12 @@ def fingerprint(g):
     """SHA-256 of all the facts in sorted order, so the same facts always give the same fingerprint."""
     lines = sorted(line for line in g.serialize(format="nt").splitlines() if line)
     return hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest()
+
+
+PREFIXES = {"ol": OL, "schema": SDO, "skos": SKOS}
+
+
+def ask(g, query):
+    """Run a question on the graph. Rows are sorted, so their order never matters."""
+    rows = g.query(query, initNs=PREFIXES)
+    return sorted([str(value).split("/")[-1] for value in row] for row in rows)
