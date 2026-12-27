@@ -1,9 +1,9 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: ci lint test validate gate train metrics splits drift
+.PHONY: ci lint test validate gate train metrics splits drift kg
 
-ci: lint test validate gate
+ci: lint test validate kg gate
 
 lint:
 	ruff check src scripts tests
@@ -13,6 +13,9 @@ test:
 
 validate:
 	$(PY) scripts/validate.py
+
+kg:
+	$(PY) scripts/kg.py verify
 
 gate:
 	$(PY) scripts/gate.py
