@@ -13,6 +13,14 @@ cost_late_brl: 30.0
 value_per_day_brl: 0.50
 psi_alert: 0.25
 
+# The "Where is my order?" assistant (S1). Any OpenAI-style address works, so changing provider only changes this block.
+llm:
+  base_url: http://localhost:11434/v1   # Ollama on this computer
+  model: qwen2.5:3b
+  prompt: v3                            # assistant/prompt_v3.txt
+  temperature: 0.0
+  max_tokens: 400
+
 lgb_params:
   objective: quantile
   n_estimators: 300

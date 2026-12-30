@@ -2,6 +2,7 @@
 
 python scripts/registry.py show
 python scripts/registry.py champion 3        # promote version 3
+python scripts/registry.py candidate         # mark the newest version as waiting for sign-off
 python scripts/registry.py rollback 1        # move champion back to version 1, keeping a record
 """
 import sys
@@ -15,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")
 c, NAME = MlflowClient(), "delivery-promise"
 cmd = sys.argv[1]
+if cmd == "candidate":
+    newest = max(c.search_model_versions(f"name='{NAME}'"), key=lambda m: int(m.version)).version
+    c.set_registered_model_alias(NAME, "candidate", newest)
 if cmd in ("champion", "rollback"):
     v = sys.argv[2]
     try:

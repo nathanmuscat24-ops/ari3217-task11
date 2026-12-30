@@ -1,0 +1,28 @@
+training_stops,variant,seed,train_orders,mae,days_saved
+Oct 2017,order only,3217,26788,5.4247,1.6305
+Oct 2017,order only,3218,26788,5.4359,1.6584
+Oct 2017,order only,3219,26788,5.4373,1.6595
+Oct 2017,+ states and regions,3217,26788,5.3347,1.6417
+Oct 2017,+ states and regions,3218,26788,5.3398,1.7449
+Oct 2017,+ states and regions,3219,26788,5.3405,1.6912
+Oct 2017,+ all place context,3217,26788,5.2656,1.4759
+Oct 2017,+ all place context,3218,26788,5.2687,1.9463
+Oct 2017,+ all place context,3219,26788,5.2879,1.9355
+Nov 2017,order only,3217,31335,5.4062,1.661
+Nov 2017,order only,3218,31335,5.4056,1.7146
+Nov 2017,order only,3219,31335,5.4119,1.2386
+Nov 2017,+ states and regions,3217,31335,5.3071,1.7298
+Nov 2017,+ states and regions,3218,31335,5.3305,1.7531
+Nov 2017,+ states and regions,3219,31335,5.3313,1.8321
+Nov 2017,+ all place context,3217,31335,5.2508,1.8981
+Nov 2017,+ all place context,3218,31335,5.2422,1.8983
+Nov 2017,+ all place context,3219,31335,5.2388,1.8368
+Dec 2017,order only,3217,38757,5.7422,2.1016
+Dec 2017,order only,3218,38757,5.7495,2.1257
+Dec 2017,order only,3219,38757,5.7558,2.1496
+Dec 2017,+ states and regions,3217,38757,5.6334,2.5809
+Dec 2017,+ states and regions,3218,38757,5.6478,2.5989
+Dec 2017,+ states and regions,3219,38757,5.6195,2.5894
+Dec 2017,+ all place context,3217,38757,5.6236,2.386
+Dec 2017,+ all place context,3218,38757,5.5382,2.6054
+Dec 2017,+ all place context,3219,38757,5.6096,2.4954
