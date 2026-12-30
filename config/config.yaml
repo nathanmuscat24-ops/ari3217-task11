@@ -7,6 +7,7 @@ train_end: "2017-12-01"     # train: Jan to Nov 2017
 valid_end: "2018-01-01"     # validation (buffer chosen here): Dec 2017
 cut: "2018-02-01"           # model trained and frozen, labels as known on this day
 eta_quantile: 0.5
+buffer_rule: cost           # cost (ADR 0004) or tolerance (the notebook: smallest buffer at max_late_rate)
 max_late_rate: 0.08
 cost_late_brl: 30.0
 value_per_day_brl: 0.50
@@ -31,9 +32,10 @@ holdout:
   orders: 33687
   sha256: "f53d0ad28ee1e3eaec0a9765f5eb9e8f63370b94ca4ebe4c2622c95b657f693e"
 
-# The CI gate (see docs/decisions/0002-gate-metric.md)
+# The CI gate (see docs/decisions/0002-gate-metric.md and 0005-promise-service-and-gate.md)
 gate:
   min_days_saved_ci_low: 1.0      # bootstrap 2.5th percentile of days saved at the legacy's late rate
-  max_frozen_late_rate: 0.08      # late or never delivered at the frozen buffer
+  max_late_vs_legacy: 0.0         # late rate minus the legacy date's late rate: no more late orders than today
+  max_mean_promise_vs_legacy: 0.0 # mean promise minus the legacy date's: no longer than today
   max_promise_gap_same_late: -1.0 # frozen mean promise minus the legacy's mean promise at the same late rate (ADR 0002)
   bootstrap_resamples: 200

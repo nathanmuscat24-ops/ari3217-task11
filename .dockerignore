@@ -1,0 +1,5 @@
+*
+!src/delivery_promise/service.py
+!service/requirements.txt
+!service/model/delivery_model.txt
+!service/model/model_config.json

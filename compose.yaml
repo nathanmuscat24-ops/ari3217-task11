@@ -1,0 +1,22 @@
+services:
+  promise:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      DATABASE_URL: postgresql://promise:local-only@db/promise
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 2s
+      retries: 20
+  db:
+    image: postgres:17
+    environment:   # only reachable inside this compose network
+      POSTGRES_USER: promise
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: promise
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promise"]
+      interval: 2s
+      retries: 20

@@ -15,4 +15,15 @@ make train NAME=baseline ARGS=--register # MLflow run, registered as delivery-pr
 python scripts/registry.py show
 ```
 
+## Promise service
+
+```
+make image                        # train the model and build the container
+docker compose up -d --wait       # the service on localhost:8080, with Postgres
+python scripts/replay.py          # 200 orders must get the same promise as the pipeline
+docker compose down
+```
+
+`POST /promise` takes the checkout features and returns the date with the model and buffer versions. The buffer is chosen by cost (ADR 0004).
+
 Decisions are in `docs/decisions/`. The model card is `MODEL_CARD.md`.

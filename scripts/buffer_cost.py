@@ -12,21 +12,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from delivery_promise import pipeline as P  # noqa: E402
+from delivery_promise.pipeline import buffer_by_cost  # noqa: E402
 
 TOLERANCES = [0.05, 0.06, 0.07, 0.08, 0.09, 0.10, 0.11, 0.12]
 LATE_COSTS = [15, 30, 60, 90]           # R$ per late order
 DAY_VALUES = [0.25, 0.50, 1.00, 2.00]   # R$ per day of promise, per order
-
-
-def buffer_by_cost(y, predicted, late_cost, day_value):
-    """The buffer with the lowest total cost: late orders plus the length of the promise.
-
-    None means the prices make no sense together: days are so valuable that promising "today" always wins.
-    """
-    f = P.frontier(y, predicted)
-    cost = late_cost * f.late + day_value * f.promise
-    best = cost.idxmin()
-    return None if best == 0 else float(f.offset[best])
 
 
 def result(r, buffer, late_cost, day_value):
