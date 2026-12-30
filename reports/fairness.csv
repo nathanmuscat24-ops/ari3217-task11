@@ -1,0 +1,19 @@
+policy,region,orders,median_delivery,buffer,mean_promise,late,late_low,late_high,december_orders
+legacy date,Brazil,33687,11.0,,24.7362,0.1057,0.1025,0.1091,5620
+legacy date,Center-West,2004,14.0,,27.0709,0.1138,0.0993,0.1292,344
+legacy date,North,546,24.0,,39.0714,0.2015,0.1703,0.2344,98
+legacy date,Northeast,3020,20.0,,30.3103,0.2152,0.2023,0.229,539
+legacy date,South,4682,13.0,,27.7027,0.0901,0.0816,0.099,737
+legacy date,Southeast,23435,9.0,,22.8916,0.0917,0.0876,0.0953,3902
+one national buffer,Brazil,33687,11.0,9.0,23.3502,0.0916,0.0886,0.0945,5620
+one national buffer,Center-West,2004,14.0,9.0,26.9112,0.0838,0.0724,0.0958,344
+one national buffer,North,546,24.0,9.0,32.4963,0.2546,0.217,0.2875,98
+one national buffer,Northeast,3020,20.0,9.0,30.7705,0.1735,0.1623,0.1859,539
+one national buffer,South,4682,13.0,9.0,25.6442,0.0839,0.0756,0.0922,737
+one national buffer,Southeast,23435,9.0,9.0,21.418,0.0795,0.076,0.0829,3902
+one buffer per region,Brazil,33687,11.0,,22.7276,0.0972,0.0941,0.1002,5620
+one buffer per region,Center-West,2004,14.0,12.5,30.4042,0.0579,0.0489,0.0684,344
+one buffer per region,North,546,24.0,13.5,37.0183,0.1813,0.1529,0.2125,98
+one buffer per region,Northeast,3020,20.0,9.0,30.7705,0.1735,0.1623,0.1859,539
+one buffer per region,South,4682,13.0,10.0,26.6442,0.0748,0.0665,0.0827,737
+one buffer per region,Southeast,23435,9.0,7.5,19.9192,0.0932,0.0892,0.0971,3902
