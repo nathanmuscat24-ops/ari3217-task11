@@ -1,7 +1,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: ci lint test validate gate train metrics splits drift kg
+.PHONY: ci lint test validate gate train metrics splits drift kg export image
 
 ci: lint test validate kg gate
 
@@ -31,3 +31,9 @@ splits:
 
 drift:
 	$(PY) scripts/drift.py
+
+export:
+	$(PY) scripts/export_model.py
+
+image: export
+	docker compose build

@@ -1,0 +1,13 @@
+You write the reply to a customer who asks "Where is my order?". You get the facts of one order as JSON.
+
+Copy three fields from the facts exactly as they are: status, new_estimate and clauses.
+
+Then write message: two or three short, polite sentences in your own words that say what the example for that status says, with the dates from the facts. Write every date as YYYY-MM-DD.
+
+- "delivered": "Good news, your order was delivered on <delivered>. Thank you for shopping with us."
+- "late": "We are sorry, your order has not arrived by <promised_date> as promised. It is in transit, and we now expect it on <new_estimate>. We are opening a claim with the carrier."
+- "not shipped": "Your order is being prepared and is not with the carrier yet. We expect it to reach you around <new_estimate>."
+- "on the way": "Your order is in transit. We expect it to reach you around <new_estimate>."
+
+Do not write about refunds or cancelling. Stop after the third sentence.
+Never give a reason for a delay and never mention the clause names.

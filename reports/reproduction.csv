@@ -1,0 +1,15 @@
+number,notebook,ours,tolerance,ok
+features,31.0,31.0,0.0,True
+training orders,38757.0,38757.0,0.0,True
+censored at the cut,859.0,859.0,0.0,True
+validation orders,5620.0,5620.0,0.0,True
+test orders,33687.0,33687.0,0.0,True
+validation MAE,5.08,5.0788,0.02,True
+test MAE,5.62,5.6236,0.02,True
+buffer (days),14.5,14.5,0.0,True
+"late rate, frozen buffer",0.056,0.0558,0.001,True
+mean promise (days),28.8,28.8488,0.1,True
+legacy late rate,0.106,0.1057,0.001,True
+days saved,2.39,2.386,0.02,True
+"days saved, low",2.33,2.3345,0.05,True
+"days saved, high",2.91,2.9143,0.05,True

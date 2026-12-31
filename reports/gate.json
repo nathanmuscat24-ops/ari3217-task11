@@ -11,12 +11,16 @@
   "pass": true,
   "detail": "2.39 (95% 2.33\u20132.91) vs 1.0"
  },
- "frozen late rate <= max": {
+ "frozen late rate vs legacy <= max": {
   "pass": true,
-  "detail": "5.6% vs 8%"
+  "detail": "9.2% vs legacy 10.6%"
  },
  "mean promise vs legacy at same late rate <= max": {
   "pass": true,
-  "detail": "28.8 vs legacy 32.7 days at 5.6% late (-3.9)"
+  "detail": "23.4 vs legacy 26.7 days at 9.2% late (-3.4)"
+ },
+ "mean promise vs legacy <= max": {
+  "pass": true,
+  "detail": "23.4 vs legacy 24.7 days (-1.4)"
  }
 }

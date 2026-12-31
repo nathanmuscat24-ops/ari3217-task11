@@ -218,6 +218,24 @@ def buffer_for(y, base, max_late):
     return float(f[f.late <= max_late].offset.iloc[0])
 
 
+def buffer_by_cost(y, predicted, late_cost, day_value):
+    """The buffer with the lowest total cost: late orders plus the length of the promise.
+
+    None means the prices make no sense together: days are so valuable that promising "today" always wins.
+    """
+    f = frontier(y, predicted)
+    cost = late_cost * f.late + day_value * f.promise
+    best = cost.idxmin()
+    return None if best == 0 else float(f.offset[best])
+
+
+def choose_buffer(y, predicted, cfg):
+    """The rule in config.yaml picks the buffer (ADR 0004)."""
+    if cfg["buffer_rule"] == "cost":
+        return buffer_by_cost(y, predicted, cfg["cost_late_brl"], cfg["value_per_day_brl"])
+    return buffer_for(y, predicted, cfg["max_late_rate"])
+
+
 def promise_at(y, base, late):
     f = frontier(y, base)
     return float(f[f.late <= late].promise.iloc[0])
@@ -265,7 +283,7 @@ def run(cfg: dict, train_end=None, valid_end=None, cut=None, seed=None) -> dict:
     y_tr, y_va, y_te = train_target(tr, cut), days_asof(va, cut), days_asof(te, end)
     model = fit(FEATURES, tr, y_tr, cfg)
     p_va, p_te = model.predict(va[FEATURES]), model.predict(te[FEATURES])
-    buffer = buffer_for(y_va, p_va, cfg["max_late_rate"])
+    buffer = choose_buffer(y_va, p_va, cfg)
     legacy = te.legacy_promise.values.astype(float)
     promise = np.ceil(p_te + buffer)
     route_median = pd.Series(y_tr, index=tr.index).groupby(tr.route.values).median()

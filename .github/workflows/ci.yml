@@ -15,6 +15,11 @@ jobs:
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: echo "OLIST_DIR=$(python scripts/fetch_data.py | tail -1)" >> "$GITHUB_ENV"
       - run: make ci
+      - name: Build the container and compare 200 promises with the pipeline
+        run: |
+          make image
+          docker compose up -d --wait
+          python scripts/replay.py
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: gate-report, path: reports/gate.json, if-no-files-found: ignore }

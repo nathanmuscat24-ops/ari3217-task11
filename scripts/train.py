@@ -39,7 +39,9 @@ with mlflow.start_run(run_name=a.name) as run:
                      "data_sha256": P.data_fingerprint(P.data_dir()), "holdout_sha256": h_sha,
                      "holdout_start": str(cfg["holdout"]["start"].date()), "censoring_rule": "undelivered at cut keeps its age as a lower bound"})
     mlflow.log_params({"seed": r["cfg"]["seed"], "train_end": r["train_end"].date(), "valid_end": r["valid_end"].date(),
-                       "cut": r["cut"].date(), "eta_quantile": cfg["eta_quantile"], "max_late_rate": cfg["max_late_rate"],
+                       "cut": r["cut"].date(), "eta_quantile": cfg["eta_quantile"], "buffer_rule": cfg["buffer_rule"], "buffer_days": r["buffer"],
+                       "max_late_rate": cfg["max_late_rate"],
+                       "cost_late_brl": cfg["cost_late_brl"], "value_per_day_brl": cfg["value_per_day_brl"],
                        "n_features": len(P.FEATURES), "train_orders": len(r["tr"]), "holdout_orders": len(r["te"]),
                        **{f"lgb_{k}": v for k, v in cfg["lgb_params"].items()}})
     flat = {k: v for k, v in m.items() if not isinstance(v, tuple)}
@@ -47,7 +49,7 @@ with mlflow.start_run(run_name=a.name) as run:
         if isinstance(v, tuple):
             flat[k + "_lo"], flat[k + "_hi"] = v
     mlflow.log_metrics(flat)
-    buffer_info = {"buffer_days": r["buffer"], "chosen_on": f"{r['train_end'].date()} to {r['valid_end'].date()}", "labels_as_of": str(r["cut"].date())}
+    buffer_info = {"buffer_days": r["buffer"], "rule": cfg["buffer_rule"], "chosen_on": f"{r['train_end'].date()} to {r['valid_end'].date()}", "labels_as_of": str(r["cut"].date())}
     mlflow.log_dict(buffer_info, "buffer.json")
     mlflow.log_dict({"features": P.FEATURES, "categorical": P.CATEGORICAL}, "features.json")
     info = mlflow.lightgbm.log_model(r["model"].booster_, name="model",
