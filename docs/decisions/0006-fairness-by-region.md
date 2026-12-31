@@ -16,7 +16,7 @@ One buffer for the whole country can hide regions that get longer or later promi
 
 ## What this shows
 
-- Four regions get fewer late orders. The Northeast waits about the same, and the others get a shorter promise.
+- Four regions get fewer late orders. The Northeast gets a promise about half a day longer, and the others get a shorter one.
 - The North gets a promise 6.6 days shorter, but it is broken more often: 25.5% against 20.1%. December showed the same problem before the holdout: 21.4% late against 5.1%, on 98 orders. Every region was later than the legacy date in that slow month, but the North by far the most.
 - Today's date is not fair either. Customers in the Northeast and North already get about twice as many late orders as the Southeast.
 

@@ -2,7 +2,7 @@
 
 For the board, 30 December 2026
 
-**Yes. We recommend a promise about one day shorter than today's, with fewer late orders, for every region except the North.**
+**Yes. We recommend a promise about one day shorter on average, with fewer late orders. Two regions differ: the North stays on today's date, and the Northeast gets a slightly longer promise.**
 
 | February to June 2018, 33,687 orders | Average promise | Late or never delivered |
 |---|---|---|
@@ -24,6 +24,8 @@ For the board, 30 December 2026
 ## Who could lose
 
 Customers in the North. The new promise would be 6.6 days shorter there, but 25.5% would be late, against 20.1% today. They keep today's date until we have more of their orders.
+
+Customers in the Northeast would see a promise about half a day longer, 30.8 days instead of 30.3. In return, fewer of their orders would be late: 17.4% instead of 21.5%.
 
 ## How we keep it safe
 
