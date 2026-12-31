@@ -33,7 +33,7 @@ Customer IDs are keyed-hashed; review text is never stored. State, timestamps an
 - The buffer depends on two assumed prices, R$30 for a late order and R$0.50 for a day of promise. Neither was measured.
 - Late rate by month swings from 16.6% (March) to 2.6% (June) at +9 days.
 - Order status is a snapshot. Orders cancelled later are left out of a seller's history, which checkout could not know.
-- `platform_orders_7d` sat above its training range in every 2018 month; the model may read normal 2018 volume as a peak.
+- The distribution of platform order volumes (`platform_orders_7d`) shifted substantially during 2018. Values stayed within the training range, but typical 2018 weeks were as busy as only the busiest training weeks, so the model may read normal 2018 volume as a peak.
 - MAE cannot separate the model from a route lookup table (difference 0.04 days, 95% −0.002 to 0.082).
 - A random split flatters the model: MAE 4.59 against 5.62 on the same Feb to Jun months.
 

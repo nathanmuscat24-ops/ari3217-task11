@@ -30,7 +30,7 @@ Customers in the Northeast would see a promise about half a day longer, 30.8 day
 ## How we keep it safe
 
 - We check the late rate every week. Two weeks in a row above 8% triggers a review, and above today's level we go back to the old date.
-- When an order runs late, we warn the customer. The list would have caught 98% of late orders, usually 4 days ahead, at up to 50 contacts a day.
+- When an order runs late, we warn the customer. In our test, the list caught 98% of late orders, usually 4 days ahead, at up to 50 contacts a day. That test used the 9-day promise in every region, including the North.
 
 ## What we need from you
 
